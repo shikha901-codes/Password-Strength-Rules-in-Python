@@ -3,6 +3,7 @@ import getpass
 import warnings
 from pathlib import Path
 import sys
+from pattern_detector import detect_patterns
 from entropy_analyzer import calculate_entropy, calculate_pool_size
 from dictionary_detector import load_dictionary, detect_dictionary_words
 
@@ -88,6 +89,20 @@ def display_report(pw, common, dictionary):
         print('Suggestion: Avoid predictable words in passwords.')
     else:
         print(color('No common dictionary words detected.', '32'))
+
+
+    print('\nPASSWORD PATTERN ANALYSIS')
+    print('-' * 48)
+
+    patterns = detect_patterns(pw)
+
+    if patterns:
+        print(color('WARNING: Predictable patterns detected!', '31'))
+        for pattern in patterns:
+            print('-', pattern)
+        print(f'Total pattern types: {len(patterns)}')
+    else:
+        print(color('No predictable patterns detected.', '32'))
 
     print('\nIMPROVEMENT SUGGESTIONS')
     for tip in get_suggestions(pw, common) or ['All scoring rules satisfied.']:
