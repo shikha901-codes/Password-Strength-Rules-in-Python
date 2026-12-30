@@ -4,6 +4,7 @@ import warnings
 from pathlib import Path
 import sys
 from entropy_analyzer import calculate_entropy, calculate_pool_size
+from dictionary_detector import load_dictionary, detect_dictionary_words
 
 def check_length(pw):
     return 40 if len(pw) >= 15 else 20 if len(pw) >= 8 else 0
@@ -59,7 +60,7 @@ def color(text, code):
     return f'\033[{code}m{text}\033[0m' if sys.stdout.isatty() else text
 
 
-def display_report(pw, common):
+def display_report(pw, common, dictionary):
     score = calculate_score(pw, common)
     strength = classify_strength(pw, common)
     print('\nSECURITY RULE ANALYSIS\n' + '-' * 48)
@@ -76,6 +77,18 @@ def display_report(pw, common):
     print(f'Character Pool Size: {calculate_pool_size(pw)}')
     print(f'Estimated Entropy: {calculate_entropy(pw)} bits')
     print('Note: Predictable patterns may reduce actual strength.')
+    print('\nDICTIONARY WORD ANALYSIS')
+    print('-' * 48)
+ 
+    detected_words = detect_dictionary_words(pw, dictionary)
+
+    if detected_words:
+        print(color('WARNING: Common dictionary words detected!', '31'))
+        print(f'Number of matches: {len(detected_words)}')
+        print('Suggestion: Avoid predictable words in passwords.')
+    else:
+        print(color('No common dictionary words detected.', '32'))
+
     print('\nIMPROVEMENT SUGGESTIONS')
     for tip in get_suggestions(pw, common) or ['All scoring rules satisfied.']:
         print('-', tip)
@@ -87,24 +100,32 @@ def display_report(pw, common):
 def main():
     try:
         common = load_common()
+        dictionary = load_dictionary()
     except OSError:
-        print('Cannot load common.txt. Restore the file and try again.')
+        print('Cannot load common.txt or dictionary.txt.')
         return
+
     print(color('PASSGUARD | Password Strength Rules in Python', '36'))
     print('Developed by Shikha | Cybersecurity Internship')
+
     try:
         while True:
             choice = input('\n[1] Analyze Password\n[2] Exit\nSelect an option: ').strip()
+
             if choice == '2':
                 break
+
             if choice != '1':
                 print('Please select 1 or 2.')
                 continue
+
             with warnings.catch_warnings():
                 warnings.simplefilter('error', getpass.GetPassWarning)
                 pw = getpass.getpass('Enter your password: ')
-            display_report(pw, common)
+
+            display_report(pw, common, dictionary)
             del pw
+
     except (EOFError, KeyboardInterrupt, getpass.GetPassWarning):
         print('\nSession ended. Use an interactive terminal for hidden input.')
 
