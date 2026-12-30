@@ -1,35 +1,126 @@
-# PassGuard — Password Strength Rules in Python
+# PassGuard - Password Strength Analyzer
 
-A local command-line password strength checker developed by Shikha for the SkillMe cybersecurity internship.
+A Python-based cybersecurity project developed during
+the SkillMe Cybersecurity Internship.
+
+PassGuard evaluates password strength, identifies
+predictable patterns, calculates estimated entropy,
+and provides security improvement recommendations.
 
 ## Features
-- Separate functions for length, lowercase, uppercase, numbers and symbols.
-- Score out of 100, Weak/Medium/Strong rating and improvement suggestions.
-- Hidden input using getpass, coloured strength meter and rule-by-rule report.
-- Case-insensitive common-password detection using common.txt.
 
-## Setup and usage
-Requires Python 3; no third-party packages are needed.
+- Password length and complexity analysis
+- Common password detection
+- Password entropy estimation
+- Dictionary word detection
+- Keyboard pattern detection
+- Numeric and alphabet sequence detection
+- Repeated character detection
+- Year pattern detection
+- Intelligent penalty-based scoring
+- Theoretical brute-force guessing time estimation
+- Automated testing using Pytest
+- Hidden password input
+- Local password analysis without storing passwords
+
+## Technologies Used
+
+- Python 3
+- Kali Linux
+- Regular Expressions (Regex)
+- Pytest
+- Git and GitHub
+
+## Week 1 - Password Strength Rules
+
+- Implemented password complexity rules
+- Developed password scoring system
+- Added common password detection
+- Added password improvement suggestions
+- Implemented secure password input
+
+## Week 2 - Advanced Password Analysis
+
+| Day | Task |
+|-----|------|
+| Day 1 | Password entropy calculation |
+| Day 2 | Dictionary word detection |
+| Day 3 | Advanced pattern detection |
+| Day 4 | Intelligent password scoring |
+| Day 5 | Automated Pytest testing |
+| Day 6 | Password guessing time estimation |
+| Day 7 | Documentation and final verification |
+
+## Installation
+
+Clone this repository and open the project directory.
+
+Create a virtual environment:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+## Usage
+
+```bash
 python3 passguard.py
 ```
-Select 1 to analyze a sample password or 2 to exit.
 
-## Scoring
-Length earns 0, 20 or 40 points (under 8, 8–14, or 15+ characters). Each of four character categories earns 15 points. Common-password matches score zero. Weak: under 8 characters or score below 50. Medium: otherwise under 15 characters or score below 80. Strong: all other cases.
+Select option 1 to analyze a password.
 
-## Privacy and limitations
-Passwords are not printed, logged, saved or transmitted by this tool. The common-password list is small and a non-match does not establish safety. The score is an educational heuristic, not a measure of actual guessing resistance. Character variety alone does not guarantee security.
+Select option 2 to exit.
 
-## Legal and ethical note
-Use this tool locally on your own machine. Scanning or attacking systems without ownership or written authorization may be illegal. Only test systems you own or have explicit written permission to test. Use dummy passwords for demonstrations.
+## Automated Testing
 
-## Demo samples
-- abc123: Weak
-- River2026!: Medium
-- R8!vK2#pL9@mT4x: Strong
+The project includes 20 automated test cases covering:
 
-These are public demonstration values, not passwords to use for accounts.
+- Entropy calculation
+- Dictionary detection
+- Pattern detection
+- Intelligent scoring
+- Guessing time estimation
+
+Run tests using:
+
+```bash
+python3 -m pytest -v
+```
+
+## Privacy
+
+Passwords are entered using hidden input and are
+analyzed locally. The application does not intentionally
+store or transmit entered passwords.
+
+## Limitations
+
+- Local dictionary and common password lists are limited.
+- Pattern detection uses predefined rules.
+- Scoring penalties are custom project heuristics.
+- Entropy estimates assume random character selection.
+- Guessing time estimates are theoretical and depend on
+  assumed guessing speeds.
+- This project does not check live data breach databases.
+
+## Future Improvements
+
+- Integration with a privacy-preserving breach checking API
+- Larger password dictionaries
+- Advanced password strength estimation
+- Graphical user interface
+- Additional automated test coverage
+
+## Developer
+
+Shikha
+
+Cybersecurity Intern | SkillMe
+Computer Science and Engineering Student
