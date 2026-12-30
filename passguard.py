@@ -1,3 +1,4 @@
+from guessing_time import analyze_guessing_time
 """Local password strength education tool."""
 import getpass
 import warnings
@@ -90,6 +91,18 @@ def display_report(pw, common, dictionary):
     else:
         print(color('No common dictionary words detected.', '32'))
 
+
+
+    print('\nPASSWORD GUESSING TIME ESTIMATION')
+    print('-' * 48)
+
+    guessing_results = analyze_guessing_time(pw)
+
+    for attack, estimated_time in guessing_results.items():
+        print(f'{attack}: {estimated_time}')
+
+    print('Note: These are theoretical brute-force estimates.')
+    print('Predictable passwords may be guessed much faster.')
 
     print('\nPASSWORD PATTERN ANALYSIS')
     print('-' * 48)
