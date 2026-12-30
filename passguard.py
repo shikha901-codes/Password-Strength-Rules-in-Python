@@ -3,7 +3,7 @@ import getpass
 import warnings
 from pathlib import Path
 import sys
-
+from entropy_analyzer import calculate_entropy, calculate_pool_size
 
 def check_length(pw):
     return 40 if len(pw) >= 15 else 20 if len(pw) >= 8 else 0
@@ -70,6 +70,12 @@ def display_report(pw, common):
     print(color('█' * (score // 5) + '░' * (20 - score // 5), shade))
     print('Password Strength:', color(strength.upper(), shade))
     print('Common Password:', 'MATCH — avoid this password' if pw.casefold() in common else 'No match in local list')
+    print('\nPASSWORD ENTROPY ANALYSIS')
+    print('-' * 48)
+    print(f'Password Length: {len(pw)} characters')
+    print(f'Character Pool Size: {calculate_pool_size(pw)}')
+    print(f'Estimated Entropy: {calculate_entropy(pw)} bits')
+    print('Note: Predictable patterns may reduce actual strength.')
     print('\nIMPROVEMENT SUGGESTIONS')
     for tip in get_suggestions(pw, common) or ['All scoring rules satisfied.']:
         print('-', tip)
