@@ -5,6 +5,7 @@ import warnings
 from pathlib import Path
 import sys
 from pattern_detector import detect_patterns
+from score_analyzer import calculate_adjusted_score
 from entropy_analyzer import calculate_entropy, calculate_pool_size
 from dictionary_detector import load_dictionary, detect_dictionary_words
 
@@ -39,8 +40,9 @@ def calculate_score(pw, common):
     return sum(check(pw) for check in (check_length, check_lowercase, check_uppercase, check_digit, check_symbol))
 
 
-def classify_strength(pw, common):
-    score = calculate_score(pw, common)
+def classify_strength(pw, common, score=None):
+    if score is None:
+        score = calculate_score(pw, common)
     if len(pw) < 8 or score < 50:
         return 'Weak'
     if len(pw) < 15 or score < 80:
@@ -63,12 +65,20 @@ def color(text, code):
 
 
 def display_report(pw, common, dictionary):
-    score = calculate_score(pw, common)
-    strength = classify_strength(pw, common)
+    base_score = calculate_score(pw, common)
+    score, reasons = calculate_adjusted_score(pw, base_score, common, dictionary)
+    strength = classify_strength(pw, common, score)
     print('\nSECURITY RULE ANALYSIS\n' + '-' * 48)
     for label, passed in [('Minimum length (15 characters)', len(pw) >= 15), ('Lowercase letters', check_lowercase(pw)), ('Uppercase letters', check_uppercase(pw)), ('Numeric characters', check_digit(pw)), ('Special characters', check_symbol(pw))]:
         print(f'{label:34} {color("PASS", "32") if passed else color("FAIL", "31")}')
-    print(f'\nSecurity Score: {score}/100')
+    print('\nINTELLIGENT PASSWORD SCORING')
+    print('-' * 48)
+    print(f'Base Score: {base_score}/100')
+    for reason in reasons:
+        print('-', reason)
+    if not reasons:
+        print('No score penalties applied.')
+    print(f'Adjusted Security Score: {score}/100')
     shade = {'Weak': '31', 'Medium': '33', 'Strong': '32'}[strength]
     print(color('█' * (score // 5) + '░' * (20 - score // 5), shade))
     print('Password Strength:', color(strength.upper(), shade))
